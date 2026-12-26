@@ -8,8 +8,8 @@ A newspaper that writes itself from git history. Each morning it prints yesterda
 
 - **The town.** Every project is a building, taller for more changes. Its 24 windows are the hours of the day, red for the ones with work in them.
 - **The news.** Headlines, weather and records are worked out from commits. A project left alone for long goes up on a "Missing" poster.
-- **The columnist.** A local AI model writes a few sentences about the day. It gets only the day's facts, and a checker takes out any sentence with a number or time the record does not show. Those go under Corrections. Its other remarks are not checked.
-- **The riddle.** "Whose work was this?" quotes one old commit and offers three projects. Nothing repeats within 60 days while there is enough history.
+- **The columnist.** A local AI model writes a few sentences about the day. It gets only the day's facts, and a checker takes out sentences whose numbers or times the record does not show. It does not catch every wording. Those go under Corrections. Its other remarks are not checked.
+- **The riddle.** "Whose work was this?" quotes one old commit and offers three projects. With only a few projects, some lines come round again and some days have no riddle.
 - **The archive.** Every day since the first commit, on one page.
 
 The demo is a fixed copy made from five public projects, June to December 2026. The app itself runs on my own computer, and nothing it reads leaves it.
