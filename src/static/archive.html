@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The archive of The Daily Elixir</title>
+<link rel="stylesheet" href="/static/paper.css">
+</head>
+<body>
+<nav class="turn" aria-label="Papers">
+<a href="/" data-testid="to-paper">Yesterday's paper</a>
+</nav>
+<header class="masthead plain">
+<h1>The Archive</h1>
+</header>
+<p class="dateline" data-testid="readout" role="status">Every line is a day. Point at one, or press an arrow key, and open its paper.</p>
+<main data-testid="archive" hidden>
+<div data-testid="years"></div>
+<section class="records" data-testid="records"></section>
+</main>
+<section class="notice" data-testid="notice" role="alert" hidden>
+<p>The archive is locked. The key must be somewhere.</p>
+<button type="button" data-testid="retry">Try again</button>
+</section>
+<script type="module" src="/static/archive.js"></script>
+</body>
+</html>

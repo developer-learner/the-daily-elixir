@@ -1,0 +1,30 @@
+/* Macs have Superclarendon; everyone else gets Besley, which is only loaded when needed. */
+@import url("https://fonts.googleapis.com/css2?family=Besley:wght@700;900&display=swap");
+:root { --display: "Superclarendon", "Clarendon Text", "Besley", "Rockwell", "Bookman Old Style", Georgia, serif; }
+.town { overflow: visible; }
+.town [data-testid="skyline"] { overflow-x: auto; overflow-y: hidden; padding-top: 14px; }
+.town svg { overflow: visible; }
+.demo-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; margin: -20px calc(50% - 50vw) 12px; padding: 14px max(28px, calc(50vw - 562px)); background: var(--ink); color: var(--paper); font-size: 17px; line-height: 1.4; }
+.demo-top p { margin: 0; max-width: 78ch; }
+.demo-top a { display: inline-block; padding: 8px 0; margin-right: 20px; white-space: nowrap; }
+.demo-top a:last-child { margin-right: 0; }
+.demo-top a:hover, .demo-how a:hover { color: inherit; text-decoration-thickness: 3px; }
+.demo-top a:focus-visible { outline-color: var(--paper); }
+html { overflow-x: clip; }
+[data-testid="building"] { cursor: pointer; }
+[data-testid="building"]:hover [data-testid="building-name"], [data-testid="building"][aria-pressed="true"] [data-testid="building-name"] { text-decoration: underline; text-decoration-thickness: 3px; }
+[data-testid="building"]:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+.demo-card { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 24px; margin: 14px 0 0; padding: 14px 18px; border: 3px solid var(--ink); }
+.demo-card h3 { margin: 0; font: 700 25px/1.12 var(--display); }
+.demo-card p { margin: 0; }
+.demo-card a { white-space: nowrap; }
+.demo-how { margin-top: 40px; padding-top: 24px; border-top: 6px solid var(--ink); }
+.demo-how h2 { margin: 0 0 14px; font: 900 40px/1 var(--display); }
+.demo-how div { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px 36px; }
+.demo-how p { margin: 0; }
+.demo-how strong { display: block; font: 700 21px/1.2 var(--display); margin-bottom: 6px; }
+@media (max-width: 760px) {
+  .demo-top { margin-top: -10px; padding: 12px 16px; }
+  .demo-card { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) { .town { overflow: visible; } }

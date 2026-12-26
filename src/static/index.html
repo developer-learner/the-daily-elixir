@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Elixir</title>
+<link rel="stylesheet" href="/static/paper.css">
+</head>
+<body>
+<nav class="turn" aria-label="Papers">
+<button type="button" data-testid="earlier">Earlier paper</button>
+<a href="/archive" data-testid="to-archive">The archive</a>
+<button type="button" data-testid="later">Later paper</button>
+</nav>
+<header class="masthead">
+<div class="ear" data-testid="weather"></div>
+<h1>The Daily Elixir</h1>
+<div class="ear right" data-testid="issue-number"></div>
+</header>
+<p class="dateline" data-testid="issue-date"></p>
+<main data-testid="paper" hidden>
+<figure class="town">
+<div data-testid="skyline"></div>
+<figcaption>The town that day. Every building is a project, taller for more changes. Its 24 windows are the hours, midnight at the top left. Red means the lights were on.</figcaption>
+</figure>
+<article class="lead">
+<h2 data-testid="lead-headline"></h2>
+<div class="body">
+<p data-testid="lead-text"></p>
+<ul class="details" data-testid="lead-details"></ul>
+</div>
+</article>
+<article class="column" data-testid="column" hidden>
+<h3>The View from the Square</h3>
+<p data-testid="column-text"></p>
+<p class="note" data-testid="column-note" hidden>Written on this Mac by a local model. Its numbers and dates are checked against the record; its opinions are its own.</p>
+</article>
+<div class="below">
+<section class="stories" data-testid="stories"></section>
+<aside class="missing" data-testid="missing" hidden>
+<h3>Missing</h3>
+<p class="name" data-testid="missing-name"></p>
+<p data-testid="missing-text"></p>
+<div class="answers" data-testid="missing-answers">
+<button type="button" data-testid="keep-looking">Keep looking</button>
+<button type="button" data-testid="let-rest">Let it rest</button>
+</div>
+<p class="reply" data-testid="missing-reply" role="status" hidden></p>
+<button type="button" data-testid="take-back" hidden>Take it back</button>
+</aside>
+<section class="farewells" data-testid="farewells" hidden>
+<h3>At rest</h3>
+<div data-testid="farewell-list"></div>
+</section>
+<section class="briefs" data-testid="briefs" hidden>
+<h3>In brief</h3>
+<div data-testid="brief-list"></div>
+</section>
+</div>
+<section class="riddle" data-testid="riddle" hidden>
+<h3>Whose work was this?</h3>
+<p class="clue" data-testid="riddle-text"></p>
+<div class="choices" data-testid="riddle-choices" role="group" aria-label="Your answer"></div>
+<p data-testid="riddle-verdict" role="status"></p>
+<p class="score" data-testid="riddle-score"></p>
+</section>
+<section class="corrections" data-testid="corrections" hidden>
+<h3>Corrections</h3>
+<div data-testid="correction-list"></div>
+</section>
+<p class="unreadable" data-testid="unreadable" hidden></p>
+</main>
+<section class="notice" data-testid="notice" role="alert" hidden>
+<p data-testid="notice-text"></p>
+<button type="button" data-testid="retry">Try again</button>
+</section>
+<script type="module" src="/static/notices.js"></script>
+<script type="module" src="/static/column.js"></script>
+<script type="module" src="/static/riddle.js"></script>
+<script type="module" src="/static/paper.js"></script>
+</body>
+</html>

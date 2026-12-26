@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Elixir</title>
+<link rel="stylesheet" href="./static/paper.css">
+<meta name="description" content="A newspaper that writes itself from git history. A live demo made from the public projects of Arc Elixir.">
+<meta property="og:title" content="The Daily Elixir">
+<meta property="og:description" content="A newspaper that writes itself from git history. Every project is a building; its windows light up for the hours someone worked on it.">
+<meta property="og:image" content="https://developer-learner.github.io/the-daily-elixir/preview.png">
+<link rel="stylesheet" href="./demo.css">
+<script src="./demo.js"></script>
+</head>
+<body>
+<aside class="demo-top">
+<p><strong>A newspaper that writes itself.</strong> Each morning this app reads the git history of my projects and prints yesterday’s news. This is a working copy, made from my five public projects.</p>
+<p><a href="./#how">How it was made</a> <a href="https://github.com/developer-learner/the-daily-elixir">The code</a></p>
+</aside>
+
+<nav class="turn" aria-label="Papers">
+<button type="button" data-testid="earlier">Earlier paper</button>
+<a href="./archive.html" data-testid="to-archive">The archive</a>
+<button type="button" data-testid="later">Later paper</button>
+</nav>
+<header class="masthead">
+<div class="ear" data-testid="weather"></div>
+<h1>The Daily Elixir</h1>
+<div class="ear right" data-testid="issue-number"></div>
+</header>
+<p class="dateline" data-testid="issue-date"></p>
+<main data-testid="paper" hidden>
+<figure class="town">
+<div data-testid="skyline"></div>
+<figcaption>The town that day. Every building is a project, taller for more changes. Its 24 windows are the hours, midnight at the top left. Red means the lights were on.</figcaption>
+</figure>
+<article class="lead">
+<h2 data-testid="lead-headline"></h2>
+<div class="body">
+<p data-testid="lead-text"></p>
+<ul class="details" data-testid="lead-details"></ul>
+</div>
+</article>
+<article class="column" data-testid="column" hidden>
+<h3>The View from the Square</h3>
+<p data-testid="column-text"></p>
+<p class="note" data-testid="column-note" hidden>Written by a local AI model. Its numbers and dates are checked against the record; its opinions are its own.</p>
+</article>
+<div class="below">
+<section class="stories" data-testid="stories"></section>
+<aside class="missing" data-testid="missing" hidden>
+<h3>Missing</h3>
+<p class="name" data-testid="missing-name"></p>
+<p data-testid="missing-text"></p>
+<div class="answers" data-testid="missing-answers">
+<button type="button" data-testid="keep-looking">Keep looking</button>
+<button type="button" data-testid="let-rest">Let it rest</button>
+</div>
+<p class="reply" data-testid="missing-reply" role="status" hidden></p>
+<button type="button" data-testid="take-back" hidden>Take it back</button>
+</aside>
+<section class="farewells" data-testid="farewells" hidden>
+<h3>At rest</h3>
+<div data-testid="farewell-list"></div>
+</section>
+<section class="briefs" data-testid="briefs" hidden>
+<h3>In brief</h3>
+<div data-testid="brief-list"></div>
+</section>
+</div>
+<section class="riddle" data-testid="riddle" hidden>
+<h3>Whose work was this?</h3>
+<p class="clue" data-testid="riddle-text"></p>
+<div class="choices" data-testid="riddle-choices" role="group" aria-label="Your answer"></div>
+<p data-testid="riddle-verdict" role="status"></p>
+<p class="score" data-testid="riddle-score"></p>
+</section>
+<section class="corrections" data-testid="corrections" hidden>
+<h3>Corrections</h3>
+<div data-testid="correction-list"></div>
+</section>
+<p class="unreadable" data-testid="unreadable" hidden></p>
+</main>
+<section class="demo-how" id="how">
+<h2>How it was made</h2>
+<div>
+<p><strong>Every fact comes from git.</strong> The headlines, the weather, the lit windows and the records are worked out from real commits. The inspector is a test run: each signature is a commit that says the tests passed. Forty random days were checked against git itself, and all forty were right.</p>
+<p><strong>The columnist is a local AI model.</strong> It gets only the facts of the day. Before a sentence is printed, its numbers and times are checked against the record. What fails goes under Corrections.</p>
+<p><strong>The code was written by an AI model too.</strong> Qwen4, running on my Mac, wrote it from fixed specifications and tests, through <a href="https://github.com/developer-learner/sw-dev-blueprint">sw-dev-blueprint</a>, my pipeline that accepts AI-written code only when it passes.</p>
+</div>
+</section>
+
+<section class="notice" data-testid="notice" role="alert" hidden>
+<p data-testid="notice-text"></p>
+<button type="button" data-testid="retry">Try again</button>
+</section>
+<script type="module" src="./static/notices.js"></script>
+<script type="module" src="./static/column.js"></script>
+<script type="module" src="./static/riddle.js"></script>
+<script type="module" src="./static/paper.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The archive of The Daily Elixir</title>
+<link rel="stylesheet" href="./static/paper.css">
+<meta name="description" content="A newspaper that writes itself from git history. A live demo made from the public projects of Arc Elixir.">
+<meta property="og:title" content="The Daily Elixir">
+<meta property="og:description" content="A newspaper that writes itself from git history. Every project is a building; its windows light up for the hours someone worked on it.">
+<meta property="og:image" content="https://developer-learner.github.io/the-daily-elixir/preview.png">
+<link rel="stylesheet" href="./demo.css">
+<script src="./demo.js"></script>
+</head>
+<body>
+<aside class="demo-top">
+<p><strong>A newspaper that writes itself.</strong> Each morning this app reads the git history of my projects and prints yesterday’s news. This is a working copy, made from my five public projects.</p>
+<p><a href="./#how">How it was made</a> <a href="https://github.com/developer-learner/the-daily-elixir">The code</a></p>
+</aside>
+
+<nav class="turn" aria-label="Papers">
+<a href="./" data-testid="to-paper">Back to the paper</a>
+</nav>
+<header class="masthead plain">
+<h1>The Archive</h1>
+</header>
+<p class="dateline" data-testid="readout" role="status">Every line is a day. Point at one, or press an arrow key, and open its paper.</p>
+<main data-testid="archive" hidden>
+<div data-testid="years"></div>
+<section class="records" data-testid="records"></section>
+</main>
+<section class="notice" data-testid="notice" role="alert" hidden>
+<p>The archive is locked. The key must be somewhere.</p>
+<button type="button" data-testid="retry">Try again</button>
+</section>
+<script type="module" src="./static/archive.js"></script>
+</body>
+</html>
