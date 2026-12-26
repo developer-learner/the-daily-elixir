@@ -144,7 +144,7 @@ function renderYears(yearsData) {
         }
       }
 
-      svg.addEventListener('pointermove', (e) => {
+      function chooseNearest(e) {
         const pt = svg.createSVGPoint();
         pt.x = e.clientX;
         pt.y = e.clientY;
@@ -154,8 +154,9 @@ function renderYears(yearsData) {
         let minDist = Infinity;
         
         for (let i = 0; i < rects.length; i++) {
-          const rectX = parseFloat(rects[i].element.getAttribute('x'));
-          const dist = Math.abs(svgP.x - rectX);
+          const rect = rects[i].element;
+          const middle = parseFloat(rect.getAttribute('x')) + parseFloat(rect.getAttribute('width')) / 2;
+          const dist = Math.abs(svgP.x - middle);
           if (dist < minDist) {
             minDist = dist;
             nearestIndex = i;
@@ -165,9 +166,13 @@ function renderYears(yearsData) {
         if (nearestIndex !== -1) {
           chooseDay(nearestIndex);
         }
-      });
+      }
 
-      svg.addEventListener('click', () => {
+      svg.addEventListener('pointermove', chooseNearest);
+
+      // A tap on a touch screen has no pointer to follow, so choose the day here.
+      svg.addEventListener('click', (e) => {
+        chooseNearest(e);
         openChosenDay();
       });
 
